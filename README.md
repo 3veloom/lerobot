@@ -18,10 +18,25 @@
 | `cube.sdf`, `target.sdf` | Ο κύβος και το σημάδι προορισμού |
 | `spawn_objects.sh` | Βάζει τα αντικείμενα στο Gazebo |
 | `src/` | Μοντέλο του βραχίονα και ρυθμίσεις Gazebo |
+| `fix_collisions.py` | Τεκμηρίωση της αλλαγής στις συγκρούσεις (**μην το τρέξεις**, έχει ήδη εφαρμοστεί) |
+
+## Ξεκινώντας από την αρχή
+
+1. Εγκατάστησε το ROS 2 Humble σε Ubuntu 22.04 (ή σε Docker), από τις [επίσημες οδηγίες](https://docs.ros.org/en/humble/Installation.html).
+2. Εγκατάστησε τα απαραίτητα πακέτα:
+
+```bash
+sudo apt update
+sudo apt install git python3-colcon-common-extensions python3-rosdep \
+  ros-humble-ros-gz ros-humble-gz-ros2-control ros-humble-ros2-control \
+  ros-humble-ros2-controllers ros-humble-xacro
+```
+
+3. Ακολούθησε την «Εγκατάσταση» και μετά την «Εκτέλεση» παρακάτω.
 
 ## Εκκίνηση με Docker Compose
 
-Αυτή η ενότητα αφορά το περιβάλλον `ros2_docker` (υπηρεσία `ros2`). Το `docker-compose.yml` δεν περιλαμβάνεται στο repository.
+Αυτή η ενότητα αφορά το περιβάλλον `ros2_docker`. Το `docker-compose.yml` δεν περιλαμβάνεται στο repository.
 
 Σε terminal των Windows:
 
@@ -136,6 +151,19 @@ ros2 run controller_manager spawner gripper_controller
 - Οι συγκρούσεις του μοντέλου είναι απλοποιημένες για ταχύτητα, οπότε μέρη του βραχίονα μπορεί να περνούν μέσα από αντικείμενα.
 - Οι θέσεις είναι σταθερές: δεν υπάρχει κάμερα που να εντοπίζει τον κύβο.
 - Δοκιμάστηκε μόνο σε προσομοίωση, όχι σε πραγματικό βραχίονα.
+
+## Πώς δημιουργήθηκε
+
+
+Το μοντέλο του SO-101 προέρχεται από το [hub2vu/SO-101-arm](https://github.com/hub2vu/SO-101-arm):
+
+```bash
+git clone https://github.com/hub2vu/SO-101-arm.git
+```
+
+Το αρχικό repository είναι γραμμένο για ROS 2 Jazzy, ενώ εδώ χρησιμοποιείται Humble. Μετά το `fix_collisions.py` απλοποίησε τις συγκρούσεις του μοντέλου, ώστε να μην είναι αργή η προσομοίωση.
+
+
 
 ## Πηγές και άδεια
 
