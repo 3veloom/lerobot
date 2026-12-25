@@ -1,0 +1,15 @@
+SO-101 Arm
+
+This repository includes SO-101 robot description and mesh assets derived from:
+
+  legalaspro/so101-ros-physical-ai
+  https://github.com/legalaspro/so101-ros-physical-ai
+  Commit: c1e0f99b77f56f76f940adbe4cb9dd2f9170e309
+  License: Apache-2.0
+
+The Gazebo bringup and controller layout was adapted with reference to:
+
+  brukg/SO-100-arm
+  https://github.com/brukg/SO-100-arm
+  Commit: 5e97ca9923434b5a8fcf7deecee96403278be6a0
+  License: Apache-2.0
